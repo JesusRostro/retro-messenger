@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Minimal Retro Messenger</title>
+    <style>
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; }
+        .modal-content { background: #4a2c1a; padding: 30px; border-radius: 12px; border: 2px solid #8b4513; }
+        #mainContainer { display: none; flex-direction: column; height: 100vh; }
+        .show { display: flex !important; }
+        body { margin: 0; font-family: Arial; background: #2c1810; color: #f4e4c1; }
+    </style>
+</head>
+<body>
+    <div id="welcomeModal" class="modal show">
+        <div class="modal-content">
+            <h2>Retro Messenger</h2>
+            <input type="text" id="usernameInput" placeholder="Tu nombre">
+            <button id="joinBtn">UNIRSE</button>
+        </div>
+    </div>
+
+    <div id="mainContainer" class="container">
+        <h1>✅ CHAT FUNCIONANDO</h1>
+        <p>Conectado: <span id="userDisplay">-</span></p>
+        <div id="messages"></div>
+        <input id="messageInput" placeholder="Escribe...">
+        <button id="sendBtn">Enviar</button>
+    </div>
+
+    <script>
+        console.log('=== INICIANDO MODO MÍNIMO ===');
+        
+        const usernameInput = document.getElementById('usernameInput');
+        const joinBtn = document.getElementById('joinBtn');
+        const welcomeModal = document.getElementById('welcomeModal');
+        const mainContainer = document.getElementById('mainContainer');
+        const userDisplay = document.getElementById('userDisplay');
+        
+        console.log('Elementos DOM cargados:', {
+            username: !!usernameInput,
+            joinBtn: !!joinBtn,
+            modal: !!welcomeModal,
+            container: !!mainContainer,
+            display: !!userDisplay
+        });
+
+        joinBtn.addEventListener('click', function() {
+            console.log('📌 CLICK DETECTADO');
+            const username = usernameInput.value.trim() || 'Anon' + Math.floor(Math.random() * 100);
+            console.log('Usuario:', username);
+            
+            // Ocultar modal
+            welcomeModal.classList.remove('show');
+            welcomeModal.style.display = 'none';
+            
+            // Mostrar chat
+            mainContainer.classList.add('show');
+            mainContainer.style.display = 'flex';
+            
+            // Actualizar display
+            userDisplay.textContent = username;
+            
+            console.log('✅ TRANSICIÓN COMPLETA');
+            console.log('Modal visible?', welcomeModal.style.display);
+            console.log('Container visible?', mainContainer.style.display);
+        });
+        
+        console.log('=== TODO CONFIGURADO ===');
+    </script>
+</body>
+</html>

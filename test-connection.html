@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Prueba de Conexión - Retro Messenger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #2c1810, #4a2c1a);
+            color: #f4e4c1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: linear-gradient(135deg, #5d4037, #6d4c41);
+            border: 2px solid #8b4513;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 24px;
+            color: #ffd54f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+        }
+        
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            border: 1px solid #8b4513;
+        }
+        
+        .test-title {
+            color: #ffd54f;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            color: #c8e6c9;
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #ffcdd2;
+        }
+        
+        .status.pending {
+            background: rgba(255, 213, 79, 0.2);
+            border: 1px solid #ffd54f;
+            color: #fff9c4;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #ffd54f, #ffb74d);
+            color: #3e2723;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid #f57c00;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .log {
+            background: #2c1810;
+            border: 1px solid #8b4513;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .device-info {
+            background: rgba(139, 69, 19, 0.2);
+            border: 1px solid #8b4513;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .url-display {
+            background: #2c1810;
+            border: 2px solid #ffd54f;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🔍 PRUEBA DE CONEXIÓN</h1>
+            <p>Diagnóstico de conexión para Android</p>
+        </div>
+        
+        <div class="device-info" id="deviceInfo">
+            <strong>📱 Información del dispositivo:</strong>
+            <div id="deviceDetails">Cargando...</div>
+        </div>
+        
+        <div class="test-section">
+            <div class="test-title">
+                🌐 <span>PRUEBA DE CONEXIÓN HTTP</span>
+            </div>
+            <div id="httpTest" class="status pending">Esperando prueba...</div>
+            <button class="btn" onclick="testHttpConnection()">Probar Conexión HTTP</button>
+        </div>
+        
+        <div class="test-section">
+            <div class="test-title">
+                🔌 <span>PRUEBA DE CONEXIÓN WEBSOCKET</span>
+            </div>
+            <div id="websocketTest" class="status pending">Esperando prueba...</div>
+            <button class="btn" onclick="testWebsocketConnection()">Probar WebSocket</button>
+        </div>
+        
+        <div class="test-section">
+            <div class="test-title">
+                📡 <span>INFORMACIÓN DE RED</span>
+            </div>
+            <div id="networkInfo" class="status pending">Cargando información...</div>
+        </div>
+        
+        <div class="test-section">
+            <div class="test-title">
+                📝 <span>REGISTRO DE EVENTOS</span>
+            </div>
+            <div id="eventLog" class="log">Registro iniciado...</div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="runAllTests()">🚀 EJECUTAR TODAS LAS PRUEBAS</button>
+            <button class="btn" onclick="clearLog()">🗑️ LIMPIAR REGISTRO</button>
+        </div>
+    </div>
+    
+    <script>
+        const log = document.getElementById('eventLog');
+        const serverUrl = 'http://192.168.100.19:3000';
+        const wsUrl = 'ws://192.168.100.19:3000';
+        
+        function addLog(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            log.textContent += `[${timestamp}] ${message}\n`;
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function displayDeviceInfo() {
+            const deviceDetails = document.getElementById('deviceDetails');
+            const info = {
+                'User Agent': navigator.userAgent,
+                'Plataforma': navigator.platform,
+                'Navegador': navigator.appName,
+                'Versión': navigator.appVersion,
+                'Online': navigator.onLine ? 'Sí' : 'No',
+                'Hostname': window.location.hostname,
+                'Puerto': window.location.port || '80',
+                'Protocolo': window.location.protocol
+            };
+            
+            let html = '';
+            for (const [key, value] of Object.entries(info)) {
+                html += `<div><strong>${key}:</strong> ${value}</div>`;
+            }
+            
+            deviceDetails.innerHTML = html;
+            addLog('Información del dispositivo cargada');
+        }
+        
+        async function testHttpConnection() {
+            const statusDiv = document.getElementById('httpTest');
+            const button = event.target;
+            
+            statusDiv.className = 'status pending';
+            statusDiv.textContent = 'Probando conexión HTTP...';
+            button.disabled = true;
+            
+            addLog(`Iniciando prueba HTTP a: ${serverUrl}`);
+            
+            try {
+                const startTime = Date.now();
+                const response = await fetch(`${serverUrl}/network-info`);
+                const endTime = Date.now();
+                const responseTime = endTime - startTime;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = `✅ Conexión HTTP exitosa (${responseTime}ms)`;
+                    addLog(`✅ HTTP: Conexión exitosa en ${responseTime}ms`);
+                    addLog(`📡 IP del servidor: ${data.localIp}`);
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ Error HTTP: ${error.message}`;
+                addLog(`❌ HTTP Error: ${error.message}`);
+                addLog('💡 Sugerencia: Verifica que el servidor esté ejecutándose en la PC');
+            } finally {
+                button.disabled = false;
+            }
+        }
+        
+        function testWebsocketConnection() {
+            const statusDiv = document.getElementById('websocketTest');
+            const button = event.target;
+            
+            statusDiv.className = 'status pending';
+            statusDiv.textContent = 'Probando conexión WebSocket...';
+            button.disabled = true;
+            
+            addLog(`Iniciando prueba WebSocket a: ${wsUrl}`);
+            
+            try {
+                const testWs = new WebSocket(wsUrl);
+                const startTime = Date.now();
+                
+                testWs.onopen = () => {
+                    const endTime = Date.now();
+                    const responseTime = endTime - startTime;
+                    
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = `✅ Conexión WebSocket exitosa (${responseTime}ms)`;
+                    addLog(`✅ WebSocket: Conectado en ${responseTime}ms`);
+                    
+                    testWs.close();
+                };
+                
+                testWs.onerror = (error) => {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ Error de conexión WebSocket';
+                    addLog(`❌ WebSocket Error: ${error.type}`);
+                    addLog('💡 Sugerencia: Verifica el firewall y que el puerto 3000 esté abierto');
+                    button.disabled = false;
+                };
+                
+                testWs.onclose = () => {
+                    addLog('🔌 WebSocket: Conexión cerrada');
+                    button.disabled = false;
+                };
+                
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ Error: ${error.message}`;
+                addLog(`❌ WebSocket Error: ${error.message}`);
+                button.disabled = false;
+            }
+        }
+        
+        async function loadNetworkInfo() {
+            const statusDiv = document.getElementById('networkInfo');
+            
+            try {
+                const response = await fetch(`${serverUrl}/network-info`);
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        <div><strong>Servidor:</strong> ${data.serverUrl}</div>
+                        <div><strong>WebSocket:</strong> ${data.websocketUrl}</div>
+                        <div><strong>IP Local:</strong> ${data.localIp}</div>
+                        <div><strong>Puerto:</strong> ${data.port}</div>
+                        <div><strong>Android URL:</strong> ${data.androidUrl}</div>
+                    `;
+                    
+                    addLog(`📡 Información de red cargada`);
+                    addLog(`🔗 URL Principal: ${data.serverUrl}`);
+                    addLog(`🔌 WebSocket URL: ${data.websocketUrl}`);
+                } else {
+                    throw new Error('No se pudo obtener información de red');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    <div>❌ Error al cargar información de red</div>
+                    <div>${error.message}</div>
+                    <div style="margin-top: 10px;">
+                        <strong>Configuración sugerida:</strong><br>
+                        Servidor: ${serverUrl}<br>
+                        WebSocket: ${wsUrl}
+                    </div>
+                `;
+                addLog(`❌ Error cargando información de red: ${error.message}`);
+            }
+        }
+        
+        function runAllTests() {
+            addLog('🚀 Iniciando todas las pruebas...');
+            testHttpConnection();
+            setTimeout(() => testWebsocketConnection(), 1000);
+            setTimeout(() => loadNetworkInfo(), 2000);
+        }
+        
+        function clearLog() {
+            log.textContent = 'Registro limpiado...\n';
+            addLog('🗑️ Registro limpiado por el usuario');
+        }
+        
+        // Inicializar
+        window.addEventListener('load', () => {
+            displayDeviceInfo();
+            loadNetworkInfo();
+            addLog('🔍 Página de diagnóstico cargada');
+            addLog(`📱 Dispositivo: ${navigator.userAgent}`);
+            addLog(`🔗 URLs de prueba: HTTP=${serverUrl}, WS=${wsUrl}`);
+            
+            // Detectar si es Android
+            if (/Android/i.test(navigator.userAgent)) {
+                addLog('📱 Android detectado - Ejecutando pruebas automáticas...');
+                setTimeout(runAllTests, 1000);
+            }
+        });
+        
+        // Auto-prueba cada 10 segundos
+        setInterval(() => {
+            if (document.hidden === false) { // Solo si la pestaña está visible
+                addLog('🔄 Prueba automática programada...');
+                testHttpConnection();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

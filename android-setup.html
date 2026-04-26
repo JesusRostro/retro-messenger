@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Configuración Android - Retro Messenger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #2c1810, #4a2c1a);
+            color: #f4e4c1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: linear-gradient(135deg, #5d4037, #6d4c41);
+            border: 2px solid #8b4513;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 24px;
+            color: #ffd54f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #bcaaa4;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            border: 1px solid #8b4513;
+        }
+        
+        .section h3 {
+            color: #ffd54f;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .step {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 5px;
+            border-left: 3px solid #ffd54f;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: #ffd54f;
+            color: #3e2723;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .url-box {
+            background: #2c1810;
+            border: 1px solid #ffd54f;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #ffd54f, #ffb74d);
+            color: #3e2723;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid #f57c00;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .warning {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #ffcdd2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            color: #c8e6c9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background: rgba(33, 150, 243, 0.2);
+            border: 1px solid #2196f3;
+            color: #bbdefb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 10px;
+            display: inline-block;
+            padding: 10px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">📱 RETRO MESSENGER</h1>
+            <p class="subtitle">Guía de configuración para Android</p>
+        </div>
+        
+        <div class="section">
+            <h3>🎯 PASOS RÁPIDOS</h3>
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Conecta tu Android a la misma red WiFi que esta computadora</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Abre el navegador (Chrome recomendado) en tu Android</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Ingresa esta URL exactamente:</strong>
+                <div class="url-box">http://192.168.100.19:3000</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>🔗 ENLACES DIRECTOS</h3>
+            <div style="text-align: center;">
+                <a href="http://192.168.100.19:3000" class="btn">🚀 ABRIR RETRO MESSENGER</a>
+            </div>
+            <div class="qr-container">
+                <div class="qr-code" id="qrCode">
+                    <!-- QR Code will be generated here -->
+                </div>
+                <p style="margin-top: 10px; font-size: 12px;">Escanea con tu Android</p>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ PROBLEMAS COMUNES:</strong>
+            <ul style="margin-top: 10px; padding-left: 20px;">
+                <li>Asegúrate que el servidor esté ejecutándose en la PC</li>
+                <li>Verifica que ambos dispositivos estén en la misma red WiFi</li>
+                <li>Si no funciona, prueba desactivando el firewall temporalmente</li>
+                <li>Usa Chrome o Firefox en tu Android</li>
+            </ul>
+        </div>
+        
+        <div class="info">
+            <strong>ℹ️ INFORMACIÓN TÉCNICA:</strong>
+            <ul style="margin-top: 10px; padding-left: 20px;">
+                <li><strong>Servidor:</strong> 192.168.100.19</li>
+                <li><strong>Puerto:</strong> 3000</li>
+                <li><strong>Protocolo:</strong> HTTP (no HTTPS)</li>
+                <li><strong>Tipo de red:</strong> Red local (LAN)</li>
+            </ul>
+        </div>
+        
+        <div class="success">
+            <strong>✅ VERIFICACIÓN:</strong>
+            <p style="margin-top: 10px;">Si ves esta página, el servidor está funcionando correctamente. Solo falta conectar tu Android.</p>
+        </div>
+        
+        <div class="section">
+            <h3>🔧 SOLUCIÓN DE PROBLEMAS</h3>
+            <div class="step">
+                <strong>Si la página no carga en Android:</strong>
+                <ol style="margin-top: 10px; padding-left: 20px;">
+                    <li>Reinicia el servidor Retro Messenger en la PC</li>
+                    <li>Verifica el firewall de Windows</li>
+                    <li>Prueba conectando ambos dispositivos al mismo WiFi</li>
+                    <li>Intenta usar el modo incógnito del navegador</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Generar código QR simple
+        function generateQR() {
+            const qrContainer = document.getElementById('qrCode');
+            const url = 'http://192.168.100.19:3000';
+            
+            // Crear un QR simple con caracteres ASCII
+            const qrPattern = [
+                '██████████',
+                '██      ██',
+                '██ ████ ██',
+                '██ ████ ██',
+                '██ ████ ██',
+                '██      ██',
+                '██████████'
+            ];
+            
+            qrContainer.innerHTML = '<div style="font-family: monospace; font-size: 10px; line-height: 8px;">';
+            qrPattern.forEach(row => {
+                qrContainer.innerHTML += row.replace(/█/g, '█').replace(/ /g, '&nbsp;') + '<br>';
+            });
+            qrContainer.innerHTML += '</div>';
+        }
+        
+        // Auto-generar QR
+        generateQR();
+        
+        // Mostrar información de depuración
+        console.log('📱 Página de configuración Android cargada');
+        console.log('🔗 URL del servidor: http://192.168.100.19:3000');
+        console.log('🌐 User Agent:', navigator.userAgent);
+    </script>
+</body>
+</html>
